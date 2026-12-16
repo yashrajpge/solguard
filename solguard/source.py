@@ -120,6 +120,16 @@ class Function:
     def signature(self) -> str:
         return f"{self.name}({','.join(self.params)})"
 
+    @property
+    def effective_visibility(self) -> str:
+        """Visibility, with the pre-0.5 default made explicit.
+
+        Before Solidity 0.5 a function with no visibility keyword was public.
+        Old contracts are full of them, and treating them as internal hides
+        every entry point in the file.
+        """
+        return self.visibility or "public"
+
 
 @dataclass
 class Contract:
