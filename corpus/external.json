@@ -1,0 +1,75 @@
+{
+  "description": "Ten real contracts fetched from public repositories, used as a reading of how the rules behave outside the hand-written corpus. Files are fetched at check time and never vendored into this repository; the URLs and sha256 hashes below identify exactly what was scanned.",
+  "files": [
+    {
+      "name": "ethernaut_Telephone",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/ethernaut/master/contracts/src/levels/Telephone.sol",
+      "origin": "OpenZeppelin Ethernaut, level 4 (MIT)",
+      "expected": ["SG-101"],
+      "note": "The level exists to teach that tx.origin can be relayed through a contract. Flagged correctly."
+    },
+    {
+      "name": "ethernaut_Reentrance",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/ethernaut/master/contracts/src/levels/Reentrance.sol",
+      "origin": "OpenZeppelin Ethernaut, level 10 (MIT)",
+      "expected": ["SG-103"],
+      "note": "Balance is decremented after the external call. Flagged correctly."
+    },
+    {
+      "name": "ethernaut_King",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/ethernaut/master/contracts/src/levels/King.sol",
+      "origin": "OpenZeppelin Ethernaut, level 9 (MIT)",
+      "expected": ["SG-103"],
+      "note": "Flagged for the state write after the refund transfer. The level's intended bug is a refund that can be blocked forever by a contract that rejects ether, which is the same ordering problem seen from the denial-of-service side."
+    },
+    {
+      "name": "ethernaut_Preservation",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/ethernaut/master/contracts/src/levels/Preservation.sol",
+      "origin": "OpenZeppelin Ethernaut, level 16 (MIT)",
+      "expected": ["SG-102"],
+      "note": "Both delegatecall return values are ignored. The level's deeper bug, a storage slot that lets the caller repoint the library, needs data flow and is not covered."
+    },
+    {
+      "name": "ethernaut_Delegation",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/ethernaut/master/contracts/src/levels/Delegation.sol",
+      "origin": "OpenZeppelin Ethernaut, level 6 (MIT)",
+      "expected": [],
+      "note": "Missed. The weakness is delegatecall with caller-supplied calldata to a fixed address; SG-106 only looks at caller-supplied targets."
+    },
+    {
+      "name": "ethernaut_CoinFlip",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/ethernaut/master/contracts/src/levels/CoinFlip.sol",
+      "origin": "OpenZeppelin Ethernaut, level 3 (MIT)",
+      "expected": ["SG-105"],
+      "note": "Missed. The contract uses blockhash(block.number - 1) directly as entropy; SG-105 only matches block values that are hashed or reduced with modulo."
+    },
+    {
+      "name": "ethernaut_Fallback",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/ethernaut/master/contracts/src/levels/Fallback.sol",
+      "origin": "OpenZeppelin Ethernaut, level 1 (MIT)",
+      "expected": [],
+      "note": "Missed. Ownership is reassigned inside receive() with no access check; no rule looks at ownership assignment in a fallback or receive function."
+    },
+    {
+      "name": "oz_Ownable",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/master/contracts/access/Ownable.sol",
+      "origin": "OpenZeppelin Contracts (MIT)",
+      "expected": [],
+      "note": "Production library, no high or medium findings. SG-108 fires on its floating pragma, which the project floats on purpose."
+    },
+    {
+      "name": "oz_ReentrancyGuard",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/master/contracts/utils/ReentrancyGuard.sol",
+      "origin": "OpenZeppelin Contracts (MIT)",
+      "expected": [],
+      "note": "Production library, no high or medium findings. SG-108 only."
+    },
+    {
+      "name": "oz_ERC1967Proxy",
+      "url": "https://raw.githubusercontent.com/OpenZeppelin/openzeppelin-contracts/master/contracts/proxy/ERC1967/ERC1967Proxy.sol",
+      "origin": "OpenZeppelin Contracts (MIT)",
+      "expected": [],
+      "note": "Production proxy, no high or medium findings. Its delegatecall goes to an immutable slot and its return value is checked, so neither SG-102 nor SG-106 fires."
+    }
+  ]
+}
