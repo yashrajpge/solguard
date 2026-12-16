@@ -76,7 +76,7 @@ The one high finding is worth arguing rather than hiding:
 SG-103 HIGH  token/ERC20/extensions/ERC4626.sol:79  state is written after control has been handed to another contract
 ```
 
-That is `_deposit`: the asset is pulled with `safeTransferFrom`, then shares are minted. It is the order ERC-4626 prescribes, and OpenZeppelin's own documentation discusses the resulting reentrancy consideration for assets with transfer hooks. The rule sees exactly the shape it looks for; whether it is a bug depends on the asset, which no static rule can know. Counting it as a false positive is fair, and so is saying it is a documented risk. It is named here instead of being tuned away.
+That line is in the ERC4626 constructor, not in `_deposit`. Line 78 calls `_tryGetAssetDecimals(asset_)`, which does a `staticcall` to the asset's `decimals()`, and line 79 writes `_underlyingDecimals`. The rule sees a state write after control has been handed to another contract, which is the shape it looks for. But a `staticcall` cannot change state, so there is nothing here for an attacker to reenter, and the constructor runs once at deployment. This one is a false positive, counted as one rather than tuned away.
 
 Getting to one took four real fixes, each of which removed a class of false positive rather than a single line: allowance-gated burns and vault deposits, the two-step ownership handshake, the UUPS `_authorizeUpgrade` hook, and treating any modifier named `only*` as an access check.
 
