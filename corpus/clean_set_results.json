@@ -1,0 +1,620 @@
+{
+ "dataset": "openzeppelin-contracts",
+ "tag": "v5.0.2",
+ "evaluated_at": "2026-12-16T12:09:17Z",
+ "files": 16,
+ "findings": {
+  "high": 1,
+  "medium": 0,
+  "low": 16
+ },
+ "files_with_high": [
+  "token/ERC20/extensions/ERC4626.sol"
+ ],
+ "high_findings": [
+  {
+   "rule": "SG-103",
+   "title": "State write after an external call",
+   "severity": "high",
+   "swc": "SWC-107",
+   "path": "token/ERC20/extensions/ERC4626.sol",
+   "line": 79,
+   "function": "constructor",
+   "message": "state is written after control has been handed to another contract, and nothing on the path is nonReentrant; the callee can re-enter before this write lands.",
+   "snippet": "_underlyingDecimals = success ? assetDecimals : 18;"
+  }
+ ],
+ "medium_findings": [],
+ "low_findings": [
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "token/ERC20/ERC20.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "token/ERC20/extensions/ERC20Permit.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "token/ERC20/extensions/ERC20Burnable.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "token/ERC20/extensions/ERC4626.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "token/ERC721/ERC721.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "token/ERC1155/ERC1155.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "access/Ownable.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "access/Ownable2Step.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "access/AccessControl.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "utils/ReentrancyGuard.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "utils/Pausable.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "utils/cryptography/EIP712.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "proxy/ERC1967/ERC1967Proxy.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "proxy/utils/UUPSUpgradeable.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "governance/Governor.sol",
+   "line": 4,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  },
+  {
+   "rule": "SG-108",
+   "title": "Floating pragma",
+   "severity": "low",
+   "swc": "SWC-103",
+   "path": "finance/VestingWallet.sol",
+   "line": 3,
+   "function": "<file>",
+   "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+   "snippet": "pragma solidity ^0.8.20;"
+  }
+ ],
+ "per_file": [
+  {
+   "file": "token/ERC20/ERC20.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "token/ERC20/ERC20.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "token/ERC20/extensions/ERC20Permit.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "token/ERC20/extensions/ERC20Permit.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "token/ERC20/extensions/ERC20Burnable.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "token/ERC20/extensions/ERC20Burnable.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "token/ERC20/extensions/ERC4626.sol",
+   "score": 35,
+   "counts": {
+    "high": 1,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-103",
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "token/ERC20/extensions/ERC4626.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    },
+    {
+     "rule": "SG-103",
+     "title": "State write after an external call",
+     "severity": "high",
+     "swc": "SWC-107",
+     "path": "token/ERC20/extensions/ERC4626.sol",
+     "line": 79,
+     "function": "constructor",
+     "message": "state is written after control has been handed to another contract, and nothing on the path is nonReentrant; the callee can re-enter before this write lands.",
+     "snippet": "_underlyingDecimals = success ? assetDecimals : 18;"
+    }
+   ]
+  },
+  {
+   "file": "token/ERC721/ERC721.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "token/ERC721/ERC721.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "token/ERC1155/ERC1155.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "token/ERC1155/ERC1155.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "access/Ownable.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "access/Ownable.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "access/Ownable2Step.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "access/Ownable2Step.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "access/AccessControl.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "access/AccessControl.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "utils/ReentrancyGuard.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "utils/ReentrancyGuard.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "utils/Pausable.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "utils/Pausable.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "utils/cryptography/EIP712.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "utils/cryptography/EIP712.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "proxy/ERC1967/ERC1967Proxy.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "proxy/ERC1967/ERC1967Proxy.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "proxy/utils/UUPSUpgradeable.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "proxy/utils/UUPSUpgradeable.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "governance/Governor.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "governance/Governor.sol",
+     "line": 4,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  },
+  {
+   "file": "finance/VestingWallet.sol",
+   "score": 5,
+   "counts": {
+    "high": 0,
+    "medium": 0,
+    "low": 1
+   },
+   "rules": [
+    "SG-108"
+   ],
+   "findings": [
+    {
+     "rule": "SG-108",
+     "title": "Floating pragma",
+     "severity": "low",
+     "swc": "SWC-103",
+     "path": "finance/VestingWallet.sol",
+     "line": 3,
+     "function": "<file>",
+     "message": "pragma ^0.8.20 floats across compiler versions; pin one so the bytecode that was audited is the bytecode that ships.",
+     "snippet": "pragma solidity ^0.8.20;"
+    }
+   ]
+  }
+ ]
+}
