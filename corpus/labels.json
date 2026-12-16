@@ -1,0 +1,22 @@
+{
+  "description": "Hand-labelled corpus. Each key is a file; the value lists the rules that genuinely apply to it. Clean files must produce no findings.",
+  "files": {
+    "corpus/vulnerable/v01_tx_origin_wallet.sol": ["SG-101", "SG-107", "SG-108"],
+    "corpus/vulnerable/v02_unchecked_send.sol": ["SG-102", "SG-108"],
+    "corpus/vulnerable/v03_reentrancy_bank.sol": ["SG-103", "SG-108"],
+    "corpus/vulnerable/v04_selfdestruct_unguarded.sol": ["SG-104", "SG-107", "SG-108"],
+    "corpus/vulnerable/v05_lottery_timestamp.sol": ["SG-105", "SG-108"],
+    "corpus/vulnerable/v06_proxy_delegatecall.sol": ["SG-102", "SG-106", "SG-107", "SG-108"],
+    "corpus/vulnerable/v07_token_no_access.sol": ["SG-107", "SG-108"],
+    "corpus/vulnerable/v08_vault_unguarded.sol": ["SG-101", "SG-107", "SG-108"],
+    "corpus/vulnerable/v09_auction_reentrancy.sol": ["SG-103", "SG-105", "SG-108"],
+    "corpus/clean/c01_ownable_token.sol": [],
+    "corpus/clean/c02_safe_bank.sol": [],
+    "corpus/clean/c03_deadline_swap.sol": [],
+    "corpus/clean/c04_guarded_proxy.sol": [],
+    "corpus/clean/c05_guarded_kill.sol": [],
+    "corpus/clean/c06_checks_effects.sol": [],
+    "corpus/clean/c07_standard_token.sol": [],
+    "corpus/clean/c08_commit_reveal.sol": []
+  }
+}
