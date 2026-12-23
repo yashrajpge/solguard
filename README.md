@@ -1,6 +1,6 @@
 # solguard
 
-A static risk scanner for Solidity. Ten rules, each mapped to the Smart Contract Weakness Classification, each readable in one screen. Pure Python: no compiler, no npm, no network.
+A static risk scanner for Solidity. Eleven rules, each mapped to the Smart Contract Weakness Classification, each readable in one screen. Pure Python: no compiler, no npm, no network.
 
 Most contract scanners are large enough that you cannot tell why they fired. These rules are heuristics you can read, argue with and replace, and every claim below is a number you can reproduce with the scripts in this repository.
 
@@ -18,6 +18,7 @@ Most contract scanners are large enough that you cannot tell why they fired. The
 | SG-108 | Floating pragma (`^0.8.0`, `>=0.7.0`) | low | SWC-103 |
 | SG-109 | `initialize` with no initializer guard and no owner check | high | SWC-105 |
 | SG-110 | Ownership state written by a function anyone can call, including a constructor whose name no longer matches | high | SWC-105 |
+| SG-111 | Loop bounded by a storage array's length that an unguarded function can push onto | medium | SWC-128 |
 
 Each finding carries the file, line, function, rule, severity, SWC id, the offending line and, where the bug spans functions, the call path. Files get a 0 to 100 score: each rule counts once per file at its severity weight (high 30, medium 15, low 5), capped at 100.
 
@@ -29,7 +30,7 @@ Three numbers, each answering a different question.
 
 **68 unit tests pass.** They cover the source reader, the call graph, every rule against a vulnerable and a safe variant, the corpus expectations and the CLI.
 
-On the labelled corpus: 17 files, 26 rule applications, precision 1.000, recall 1.000, F1 1.000, and 17 of 17 files with an exact rule-set match.
+On the labelled corpus: 17 files, 27 rule applications, precision 1.000, recall 1.000, F1 1.000, and 17 of 17 files with an exact rule-set match.
 
 Read that for what it is. The corpus and the rules were written together, so a perfect score means the rules do what they were written to do. It says nothing about whether they generalise. The next two measurements do.
 
