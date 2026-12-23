@@ -675,6 +675,69 @@ def check_unguarded_ownership_write(contract: Contract) -> list[Finding]:
     return findings
 
 
+LOOP_BOUND_BY_LENGTH = re.compile(r"for\s*\([^;]*;[^;]*?\b([A-Za-z_]\w*)\s*\.\s*length\b")
+DYNAMIC_STATE_ARRAY = re.compile(
+    r"\b[A-Za-z_][\w\.]*\s*\[\s*\]\s*(?:public|private|internal|constant)?\s*([A-Za-z_]\w*)\s*(?:=[^;]*)?;"
+)
+PUSH_INTO = re.compile(r"\b([A-Za-z_]\w*)\s*\.\s*push\s*\(")
+
+
+def check_unbounded_loop(contract: Contract) -> list[Finding]:
+    """SG-111, a loop whose length anyone can grow.
+
+    A function that iterates a storage array up to its length is only safe while
+    the array is small. If an unguarded function pushes onto that array, callers
+    can grow it until the loop no longer fits in a block, and every call to the
+    loop then fails: the array is frozen and the funds in it are stuck. This is
+    the shape behind SWC-128, and it is a denial of service that needs no bug in
+    the loop itself.
+    """
+    findings: list[Finding] = []
+    rule = RULES_BY_ID["SG-111"]
+    arrays = {
+        name
+        for name in DYNAMIC_STATE_ARRAY.findall(contract.masked)
+        if name in contract.state_variables
+    }
+    if not arrays:
+        return findings
+    # Which function grows which array, and is that function guarded?
+    growers: dict[str, str] = {}
+    for function in contract.functions:
+        if function.kind != "function":
+            continue
+        if function.effective_visibility not in ("public", "external"):
+            continue
+        if _has_access_control(function):
+            continue
+        for _, line in function.lines():
+            for name in PUSH_INTO.findall(line):
+                if name in arrays:
+                    growers.setdefault(name, function.name)
+    if not growers:
+        return findings
+    for function in contract.functions:
+        if function.kind != "function":
+            continue
+        if _has_access_control(function):
+            continue
+        for lineno, line in function.lines():
+            for name in LOOP_BOUND_BY_LENGTH.findall(line):
+                if name not in growers:
+                    continue
+                findings.append(
+                    _finding(
+                        rule,
+                        contract,
+                        lineno,
+                        function.name,
+                        f"{function.name} loops over {name}.length, and {growers[name]}() pushes onto "
+                        f"{name} with no access check: the array can be grown until this loop cannot run.",
+                    )
+                )
+    return findings
+
+
 def check_floating_pragma(contract: Contract) -> list[Finding]:
     findings = []
     rule = RULES_BY_ID["SG-108"]
@@ -772,6 +835,14 @@ RULES: tuple[Rule, ...] = (
         "SWC-105",
         "An initialize function without an initializer modifier or owner check hands ownership to whoever calls it first.",
         check_unprotected_initializer,
+    ),
+    Rule(
+        "SG-111",
+        "Unbounded loop over a growable array",
+        "medium",
+        "SWC-128",
+        "A loop bounded by a storage array's length stops working once anyone can push onto that array.",
+        check_unbounded_loop,
     ),
     Rule(
         "SG-108",
