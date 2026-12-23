@@ -157,3 +157,41 @@ class RuleCatalogueTests(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnboundedLoopTests(unittest.TestCase):
+    """SG-111: a loop over an array anyone can grow."""
+
+    PUSH = "    function join() public { queue.push(msg.sender); }\n"
+    LOOP = "    function drain() public {\n        for (uint256 i = 0; i < queue.length; i++) {\n            delete queue[i];\n        }\n    }\n"
+
+    def test_flags_a_growable_array_in_a_loop(self):
+        found = scan(self.PUSH + self.LOOP, extra_state="    address[] private queue;\n")
+        self.assertIn("SG-111", found)
+
+    def test_quiet_when_the_growth_is_guarded(self):
+        push = "    function join() public onlyOwner { queue.push(msg.sender); }\n"
+        found = scan(push + self.LOOP, extra_state="    address[] private queue;\n")
+        self.assertNotIn("SG-111", found)
+
+    def test_quiet_when_nothing_can_grow_the_array(self):
+        found = scan(self.LOOP, extra_state="    address[] private queue;\n")
+        self.assertNotIn("SG-111", found)
+
+    def test_quiet_for_a_fixed_size_or_memory_array(self):
+        loop = (
+            "    function drain(address[] memory items) public {\n"
+            "        for (uint256 i = 0; i < items.length; i++) {\n"
+            "            delete items[i];\n"
+            "        }\n"
+            "    }\n"
+        )
+        found = scan(self.PUSH + loop, extra_state="    address[] private queue;\n")
+        self.assertNotIn("SG-111", found)
+
+    def test_carries_the_swc_id_and_both_functions(self):
+        findings = run_rules(parse("t.sol", HEADER + "    address[] private queue;\n" + self.PUSH + self.LOOP + FOOTER))
+        finding = [f for f in findings if f.rule_id == "SG-111"][0]
+        self.assertEqual(finding.swc, "SWC-128")
+        self.assertEqual(finding.severity, "medium")
+        self.assertIn("join", finding.message)
