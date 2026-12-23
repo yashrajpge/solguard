@@ -8,7 +8,8 @@
   ],
   "corpus/vulnerable/v02_unchecked_send.sol": [
    "SG-102",
-   "SG-108"
+   "SG-108",
+   "SG-111"
   ],
   "corpus/vulnerable/v03_reentrancy_bank.sol": [
    "SG-103",
